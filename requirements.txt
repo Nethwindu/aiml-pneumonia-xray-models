@@ -1,0 +1,11 @@
+numpy>=1.26
+pandas>=2.1
+opencv-python>=4.9
+pillow>=10.0
+scikit-learn>=1.4
+scikit-image>=0.22
+scipy>=1.11
+matplotlib>=3.8
+
+# deep learning notebooks (Keras 3, trained on a Kaggle T4 GPU)
+tensorflow>=2.16

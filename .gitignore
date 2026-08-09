@@ -1,0 +1,28 @@
+# data is never committed: download the raw dataset and build it locally
+data/raw/*
+!data/raw/.gitkeep
+data/external/*
+!data/external/.gitkeep
+data/processed/
+data/cache/
+
+# trained weights are published as a GitHub Release, not in git
+*.h5
+*.keras
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.joblib
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
