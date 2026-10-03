@@ -1,0 +1,39 @@
+{
+  "run_id": "densenet121",
+  "model": "DenseNet121",
+  "variety": "lung_clahe_deep_unfreeze",
+  "evaluation": "test",
+  "metrics": {
+    "n": 617,
+    "threshold": 0.5,
+    "accuracy": 0.9157212317666127,
+    "precision": 0.9217171717171717,
+    "recall": 0.9455958549222798,
+    "specificity": 0.8658008658008658,
+    "f1": 0.9335038363171355,
+    "roc_auc": 0.9699437005136488,
+    "pr_auc": 0.97710247577041,
+    "confusion": {
+      "tn": 200,
+      "fp": 31,
+      "fn": 21,
+      "tp": 365
+    }
+  },
+  "preprocessing": {
+    "view": "lung",
+    "clahe": true,
+    "size": 224
+  },
+  "hyperparameters": {
+    "view": "lung",
+    "clahe": true,
+    "size": 224,
+    "batch_size": 32,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "unfreeze": 60
+  },
+  "notes": "",
+  "saved_at": "20261003T210021"
+}

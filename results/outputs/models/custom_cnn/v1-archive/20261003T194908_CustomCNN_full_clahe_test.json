@@ -1,0 +1,43 @@
+{
+  "run_id": "custom_cnn",
+  "model": "CustomCNN",
+  "variety": "full_clahe",
+  "evaluation": "test",
+  "metrics": {
+    "n": 617,
+    "threshold": 0.5,
+    "accuracy": 0.8444084278768234,
+    "precision": 0.8502415458937198,
+    "recall": 0.9119170984455959,
+    "specificity": 0.7316017316017316,
+    "f1": 0.88,
+    "roc_auc": 0.894085189421977,
+    "pr_auc": 0.9141867466886582,
+    "confusion": {
+      "tn": 169,
+      "fp": 62,
+      "fn": 34,
+      "tp": 352
+    }
+  },
+  "preprocessing": {
+    "view": "full",
+    "clahe": true,
+    "size": 224
+  },
+  "hyperparameters": {
+    "view": "full",
+    "clahe": true,
+    "size": 224,
+    "batch_size": 32,
+    "dropout": 0.4,
+    "lr": 0.001,
+    "filters": [
+      32,
+      64,
+      128
+    ]
+  },
+  "notes": "",
+  "saved_at": "20261003T194908"
+}

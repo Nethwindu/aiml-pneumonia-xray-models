@@ -1,0 +1,35 @@
+{
+  "run_id": "svm",
+  "model": "SVM-RBF",
+  "variety": "hog_full_clahe",
+  "evaluation": "test",
+  "metrics": {
+    "n": 617,
+    "threshold": 0.5,
+    "accuracy": 0.7941653160453809,
+    "precision": 0.7544204322200393,
+    "recall": 0.9948186528497409,
+    "specificity": 0.4588744588744589,
+    "f1": 0.8581005586592179,
+    "roc_auc": 0.934919139582352,
+    "pr_auc": 0.9574853885119897,
+    "confusion": {
+      "tn": 106,
+      "fp": 125,
+      "fn": 2,
+      "tp": 384
+    }
+  },
+  "preprocessing": {
+    "family": "hog",
+    "view": "full",
+    "clahe": true
+  },
+  "hyperparameters": {
+    "pca__n_components": "0.9",
+    "svc__C": "10",
+    "svc__gamma": "scale"
+  },
+  "notes": "",
+  "saved_at": "20261004T014900"
+}

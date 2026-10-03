@@ -1,0 +1,39 @@
+{
+  "run_id": "efficientnetb0",
+  "model": "EfficientNetB0",
+  "variety": "full_raw",
+  "evaluation": "test",
+  "metrics": {
+    "n": 617,
+    "threshold": 0.5,
+    "accuracy": 0.8249594813614263,
+    "precision": 0.7836734693877551,
+    "recall": 0.9948186528497409,
+    "specificity": 0.5411255411255411,
+    "f1": 0.8767123287671232,
+    "roc_auc": 0.9656371262588879,
+    "pr_auc": 0.9742194693296539,
+    "confusion": {
+      "tn": 125,
+      "fp": 106,
+      "fn": 2,
+      "tp": 384
+    }
+  },
+  "preprocessing": {
+    "view": "full",
+    "clahe": false,
+    "size": 224
+  },
+  "hyperparameters": {
+    "view": "full",
+    "clahe": false,
+    "size": 224,
+    "batch_size": 32,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "unfreeze": 20
+  },
+  "notes": "",
+  "saved_at": "20261003T152138"
+}
