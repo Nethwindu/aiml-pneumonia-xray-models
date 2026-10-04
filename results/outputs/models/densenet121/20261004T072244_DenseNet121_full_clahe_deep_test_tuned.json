@@ -1,0 +1,41 @@
+{
+  "run_id": "densenet121",
+  "model": "DenseNet121",
+  "variety": "full_clahe_deep",
+  "evaluation": "test_tuned",
+  "version": "v2",
+  "record_type": "run",
+  "metrics": {
+    "n": 617,
+    "threshold": 0.5338069200515747,
+    "accuracy": 0.8589951377633711,
+    "precision": 0.8201284796573876,
+    "recall": 0.9922279792746114,
+    "specificity": 0.6363636363636364,
+    "f1": 0.8980070339976554,
+    "roc_auc": 0.9661305878922459,
+    "pr_auc": 0.9771731466661964,
+    "confusion": {
+      "tn": 147,
+      "fp": 84,
+      "fn": 3,
+      "tp": 383
+    }
+  },
+  "preprocessing": {
+    "view": "full",
+    "clahe": true,
+    "size": 224
+  },
+  "hyperparameters": {
+    "view": "full",
+    "clahe": true,
+    "size": 224,
+    "batch_size": 32,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "unfreeze": 60
+  },
+  "notes": "",
+  "saved_at": "20261004T072244"
+}
