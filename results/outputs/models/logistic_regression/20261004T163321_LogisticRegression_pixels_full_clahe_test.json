@@ -1,0 +1,36 @@
+{
+  "run_id": "logistic_regression",
+  "model": "LogisticRegression",
+  "variety": "pixels_full_clahe",
+  "evaluation": "test",
+  "version": "v2",
+  "record_type": "run",
+  "metrics": {
+    "n": 617,
+    "threshold": 0.5,
+    "accuracy": 0.8119935170178282,
+    "precision": 0.7755102040816326,
+    "recall": 0.9844559585492227,
+    "specificity": 0.5238095238095238,
+    "f1": 0.867579908675799,
+    "roc_auc": 0.9326873471951193,
+    "pr_auc": 0.9588041334114847,
+    "confusion": {
+      "tn": 121,
+      "fp": 110,
+      "fn": 6,
+      "tp": 380
+    }
+  },
+  "preprocessing": {
+    "family": "pixels",
+    "view": "full",
+    "clahe": true
+  },
+  "hyperparameters": {
+    "lr__C": "0.01",
+    "pca__n_components": "0.95"
+  },
+  "notes": "",
+  "saved_at": "20261004T163321"
+}
