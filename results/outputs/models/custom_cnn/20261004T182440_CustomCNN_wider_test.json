@@ -1,0 +1,46 @@
+{
+  "run_id": "custom_cnn",
+  "model": "CustomCNN",
+  "variety": "wider",
+  "evaluation": "test",
+  "version": "v2",
+  "record_type": "run",
+  "metrics": {
+    "n": 617,
+    "threshold": 0.5,
+    "accuracy": 0.8346839546191248,
+    "precision": 0.7946058091286307,
+    "recall": 0.9922279792746114,
+    "specificity": 0.5714285714285714,
+    "f1": 0.8824884792626728,
+    "roc_auc": 0.9400107664356369,
+    "pr_auc": 0.9601231567123845,
+    "confusion": {
+      "tn": 132,
+      "fp": 99,
+      "fn": 3,
+      "tp": 383
+    }
+  },
+  "preprocessing": {
+    "view": "full",
+    "clahe": true,
+    "size": 224
+  },
+  "hyperparameters": {
+    "view": "full",
+    "clahe": true,
+    "size": 224,
+    "batch_size": 32,
+    "dropout": 0.4,
+    "lr": 0.001,
+    "filters": [
+      32,
+      64,
+      128,
+      256
+    ]
+  },
+  "notes": "",
+  "saved_at": "20261004T182440"
+}
