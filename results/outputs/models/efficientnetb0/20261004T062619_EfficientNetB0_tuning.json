@@ -1,0 +1,143 @@
+{
+  "run_id": "efficientnetb0",
+  "model": "EfficientNetB0",
+  "version": "v2",
+  "record_type": "tuning",
+  "chosen": "full_clahe_deep",
+  "varieties": {
+    "full_raw_deep": {
+      "view": "full",
+      "clahe": "False",
+      "size": "224",
+      "batch_size": "32",
+      "dropout": "0.3",
+      "lr": "0.001",
+      "unfreeze": "60"
+    },
+    "full_clahe_deep": {
+      "view": "full",
+      "clahe": "True",
+      "size": "224",
+      "batch_size": "32",
+      "dropout": "0.3",
+      "lr": "0.001",
+      "unfreeze": "60"
+    },
+    "lung_clahe_deep": {
+      "view": "lung",
+      "clahe": "True",
+      "size": "224",
+      "batch_size": "32",
+      "dropout": "0.3",
+      "lr": "0.001",
+      "unfreeze": "60"
+    },
+    "full_raw_shallow": {
+      "view": "full",
+      "clahe": "False",
+      "size": "224",
+      "batch_size": "32",
+      "dropout": "0.3",
+      "lr": "0.001",
+      "unfreeze": "20"
+    },
+    "full_raw_low_lr": {
+      "view": "full",
+      "clahe": "False",
+      "size": "224",
+      "batch_size": "32",
+      "dropout": "0.3",
+      "lr": "0.0003",
+      "unfreeze": "60"
+    }
+  },
+  "results": {
+    "full_raw_deep": {
+      "n": 1026,
+      "threshold": 0.5,
+      "accuracy": 0.9727095516569201,
+      "precision": 0.9905913978494624,
+      "recall": 0.9722955145118733,
+      "specificity": 0.9738805970149254,
+      "f1": 0.9813581890812251,
+      "roc_auc": 0.9969479777891544,
+      "pr_auc": 0.9989674924918444,
+      "confusion": {
+        "tn": 261,
+        "fp": 7,
+        "fn": 21,
+        "tp": 737
+      }
+    },
+    "full_clahe_deep": {
+      "n": 1026,
+      "threshold": 0.5,
+      "accuracy": 0.9746588693957114,
+      "precision": 0.9765625,
+      "recall": 0.9894459102902374,
+      "specificity": 0.9328358208955224,
+      "f1": 0.9829619921363041,
+      "roc_auc": 0.9965197101563423,
+      "pr_auc": 0.9988132304529964,
+      "confusion": {
+        "tn": 250,
+        "fp": 18,
+        "fn": 8,
+        "tp": 750
+      }
+    },
+    "lung_clahe_deep": {
+      "n": 1026,
+      "threshold": 0.5,
+      "accuracy": 0.9629629629629629,
+      "precision": 0.9812834224598931,
+      "recall": 0.9683377308707124,
+      "specificity": 0.9477611940298507,
+      "f1": 0.9747675962815405,
+      "roc_auc": 0.9921927302799984,
+      "pr_auc": 0.9972858249847779,
+      "confusion": {
+        "tn": 254,
+        "fp": 14,
+        "fn": 24,
+        "tp": 734
+      }
+    },
+    "full_raw_shallow": {
+      "n": 1026,
+      "threshold": 0.5,
+      "accuracy": 0.9688109161793372,
+      "precision": 0.9945504087193461,
+      "recall": 0.9630606860158312,
+      "specificity": 0.9850746268656716,
+      "f1": 0.9785522788203753,
+      "roc_auc": 0.9959880675776789,
+      "pr_auc": 0.9986671983948093,
+      "confusion": {
+        "tn": 264,
+        "fp": 4,
+        "fn": 28,
+        "tp": 730
+      }
+    },
+    "full_raw_low_lr": {
+      "n": 1026,
+      "threshold": 0.5,
+      "accuracy": 0.9707602339181286,
+      "precision": 0.989247311827957,
+      "recall": 0.9709762532981531,
+      "specificity": 0.9701492537313433,
+      "f1": 0.9800266311584553,
+      "roc_auc": 0.9955893356436814,
+      "pr_auc": 0.9985467901867273,
+      "confusion": {
+        "tn": 260,
+        "fp": 8,
+        "fn": 22,
+        "tp": 736
+      }
+    }
+  },
+  "notes": "",
+  "saved_at": "20261004T062619"
+}

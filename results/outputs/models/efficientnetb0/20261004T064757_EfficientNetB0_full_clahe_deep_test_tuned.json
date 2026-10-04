@@ -1,0 +1,41 @@
+{
+  "run_id": "efficientnetb0",
+  "model": "EfficientNetB0",
+  "variety": "full_clahe_deep",
+  "evaluation": "test_tuned",
+  "version": "v2",
+  "record_type": "run",
+  "metrics": {
+    "n": 617,
+    "threshold": 0.7630766034126282,
+    "accuracy": 0.8589951377633711,
+    "precision": 0.8187633262260128,
+    "recall": 0.9948186528497409,
+    "specificity": 0.6320346320346321,
+    "f1": 0.8982456140350877,
+    "roc_auc": 0.9657268465558622,
+    "pr_auc": 0.9743264921743007,
+    "confusion": {
+      "tn": 146,
+      "fp": 85,
+      "fn": 2,
+      "tp": 384
+    }
+  },
+  "preprocessing": {
+    "view": "full",
+    "clahe": true,
+    "size": 224
+  },
+  "hyperparameters": {
+    "view": "full",
+    "clahe": true,
+    "size": 224,
+    "batch_size": 32,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "unfreeze": 60
+  },
+  "notes": "",
+  "saved_at": "20261004T064757"
+}
