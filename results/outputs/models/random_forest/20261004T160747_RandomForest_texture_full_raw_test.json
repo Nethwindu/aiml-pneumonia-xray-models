@@ -1,0 +1,38 @@
+{
+  "run_id": "random_forest",
+  "model": "RandomForest",
+  "variety": "texture_full_raw",
+  "evaluation": "test",
+  "version": "v2",
+  "record_type": "run",
+  "metrics": {
+    "n": 617,
+    "threshold": 0.5,
+    "accuracy": 0.7990275526742301,
+    "precision": 0.7651821862348178,
+    "recall": 0.9792746113989638,
+    "specificity": 0.49783549783549785,
+    "f1": 0.8590909090909091,
+    "roc_auc": 0.8934627548617187,
+    "pr_auc": 0.9215419930429984,
+    "confusion": {
+      "tn": 115,
+      "fp": 116,
+      "fn": 8,
+      "tp": 378
+    }
+  },
+  "preprocessing": {
+    "family": "texture",
+    "view": "full",
+    "clahe": false
+  },
+  "hyperparameters": {
+    "rf__max_depth": "None",
+    "rf__max_features": "sqrt",
+    "rf__min_samples_leaf": "1",
+    "rf__n_estimators": "300"
+  },
+  "notes": "",
+  "saved_at": "20261004T160747"
+}

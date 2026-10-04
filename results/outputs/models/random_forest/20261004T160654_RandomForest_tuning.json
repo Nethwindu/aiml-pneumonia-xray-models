@@ -1,0 +1,101 @@
+{
+  "run_id": "random_forest",
+  "model": "RandomForest",
+  "version": "v2",
+  "record_type": "tuning",
+  "chosen": "texture_full_raw",
+  "varieties": {
+    "texture_lung_raw": {
+      "family": "texture",
+      "view": "lung",
+      "clahe": "False"
+    },
+    "texture_lung_clahe": {
+      "family": "texture",
+      "view": "lung",
+      "clahe": "True"
+    },
+    "texture_full_raw": {
+      "family": "texture",
+      "view": "full",
+      "clahe": "False"
+    },
+    "texture_full_clahe": {
+      "family": "texture",
+      "view": "full",
+      "clahe": "True"
+    }
+  },
+  "results": {
+    "texture_lung_raw": {
+      "n": 5131,
+      "threshold": 0.5,
+      "accuracy": 0.919898655232898,
+      "precision": 0.9412532637075718,
+      "recall": 0.9509364283830124,
+      "specificity": 0.832089552238806,
+      "f1": 0.9460700695446792,
+      "roc_auc": 0.966722441603641,
+      "pr_auc": 0.9881575749784796,
+      "confusion": {
+        "tn": 1115,
+        "fp": 225,
+        "fn": 186,
+        "tp": 3605
+      }
+    },
+    "texture_lung_clahe": {
+      "n": 5131,
+      "threshold": 0.5,
+      "accuracy": 0.9169752484895732,
+      "precision": 0.9387222946544981,
+      "recall": 0.9496175151675019,
+      "specificity": 0.8246268656716418,
+      "f1": 0.9441384736428009,
+      "roc_auc": 0.9665310023346734,
+      "pr_auc": 0.988254711636036,
+      "confusion": {
+        "tn": 1105,
+        "fp": 235,
+        "fn": 191,
+        "tp": 3600
+      }
+    },
+    "texture_full_raw": {
+      "n": 5131,
+      "threshold": 0.5,
+      "accuracy": 0.9296433443773143,
+      "precision": 0.9470802919708029,
+      "recall": 0.9583223423898708,
+      "specificity": 0.8485074626865672,
+      "f1": 0.9526681526157074,
+      "roc_auc": 0.9744419225423921,
+      "pr_auc": 0.9908603395787055,
+      "confusion": {
+        "tn": 1137,
+        "fp": 203,
+        "fn": 158,
+        "tp": 3633
+      }
+    },
+    "texture_full_clahe": {
+      "n": 5131,
+      "threshold": 0.5,
+      "accuracy": 0.9273046189826545,
+      "precision": 0.9436656282450675,
+      "recall": 0.9588499076760749,
+      "specificity": 0.8380597014925373,
+      "f1": 0.9511971738846002,
+      "roc_auc": 0.9726728071591397,
+      "pr_auc": 0.9897633045832216,
+      "confusion": {
+        "tn": 1123,
+        "fp": 217,
+        "fn": 156,
+        "tp": 3635
+      }
+    }
+  },
+  "notes": "",
+  "saved_at": "20261004T160654"
+}
