@@ -3,10 +3,11 @@
 ![Eight held-out test X-rays with DenseNet121's score on each](docs/images/hero.png)
 
 I trained six machine learning models to look at a child's chest X-ray and say if it shows
-pneumonia. I used 5,856 X-rays of children aged one to five. The models go from simple
-(logistic regression) to advanced (DenseNet121 and EfficientNetB0, two well-known deep learning
-networks). All six used exactly the same cleaned data and were tested the same way, so the
-comparison is fair.
+pneumonia. I used 5,856 X-rays of children aged one to five.
+
+The models go from simple (logistic regression) to advanced (DenseNet121 and EfficientNetB0, two
+well-known deep learning networks). All six used exactly the same cleaned data and were tested
+the same way, so the comparison is fair.
 
 The most useful result was not which model won. It was this: every model looked much better
 during training checks than it really was on new X-rays. I found out how big that gap was and
@@ -67,15 +68,16 @@ wrote a Python package (`xray/`) to fix this:
 - Before saying one model is better than another, I used a statistical test (McNemar's test).
 
 **Looked inside the models.** I used occlusion maps for the deep learning models, a weight map
-for logistic regression, and feature importance for the random forest. These show which parts
-of the input a model depends on.
+for logistic regression, and feature importance for the random forest. These show which parts of
+the input a model depends on.
 
 ![Occlusion maps for DenseNet121](docs/images/densenet121_occlusion.png)
 
 *Occlusion maps on test X-rays. I covered one small patch of the X-ray at a time and measured
-how much DenseNet121's pneumonia score went down. Red shows the patches where it went down the
-most, blue the least. Each map has its own scale, so compare colours inside one X-ray, not
-between X-rays.*
+how much DenseNet121's pneumonia score went down.*
+
+*Red shows the patches where it went down the most, blue the least. Each map has its own scale,
+so compare colours inside one X-ray, not between X-rays.*
 
 ## Results
 
@@ -92,49 +94,61 @@ Test set (617 images). Each model uses the threshold it picked from its own trai
 | *Always says pneumonia* | | *0.770* | *1.000* | *0.000* | *0.626* | *0.500* |
 
 "Full film" means the whole X-ray. CLAHE is a method that makes the contrast stronger, so faint
-details are easier to see. The last row is a fake model that always says "pneumonia". It shows
-the lowest score a real model should beat.
+details are easier to see.
+
+The last row is a fake model that always says "pneumonia". It shows the lowest score a real
+model should beat.
 
 **The top two are a tie.** EfficientNetB0 and DenseNet121 are only 0.0002 apart in F1. Out of
-617 X-rays, they disagree on 22. Each one is right on exactly 11 of those 22. McNemar's test
-gives p = 1.00, which means there is no evidence that either one is better.
+617 X-rays, they disagree on 22. Each one is right on exactly 11 of those 22.
+
+McNemar's test gives p = 1.00, which means there is no evidence that either one is better.
 
 ![Recall and specificity per model](docs/images/recall_vs_specificity.png)
 
 Every model catches almost every pneumonia case. The real difference is in clearing healthy
-children: the models differ a lot here, and they all find it hard. A model that wrongly flags a third of healthy X-rays
-would send many children for extra checks they did not need.
+children: the models differ a lot here, and they all find it hard. A model that wrongly flags a
+third of healthy X-rays would send many children for extra checks they did not need.
 
 ## What I learned
 
 1. **Cross-validation cannot see a difference it never samples.** The training data is 73.9%
    pneumonia, but the test set is 62.6%. The original authors put the two sets together
    separately. Cross-validation only mixes the training data in different ways, so it could not
-   warn me about this. Across the six models, F1 fell by 0.088 on average and specificity by
-   0.398, but recall went up.
+   warn me about this.
+
+   Across the six models, F1 fell by 0.088 on average and specificity by 0.398, but recall went
+   up.
+
 2. **The threshold matters as much as the model.** Test ROC-AUC stayed between 0.893 and 0.966.
-   This means the models still ranked sick children above healthy ones. What went wrong was where
-   to draw the line between them. Setting a new threshold for each hospital that uses a model
-   looks like a better fix than training it again.
+   This means the models still ranked sick children above healthy ones.
+
+   What went wrong was where to draw the line between them. Setting a new threshold for each
+   hospital that uses a model looks like a better fix than training it again.
+
 3. **Which model looks best depends on the threshold.** At a fixed threshold of 0.50, the
    rankings from cross-validation and from the test set barely match (Spearman correlation
-   0.14). At each model's own threshold, they match closely (0.94). So I do not say that
-   cross-validation put the models in the wrong order. It got the size of the scores wrong.
+   0.14). At each model's own threshold, they match closely (0.94).
+
+   So I do not say that cross-validation put the models in the wrong order. It got the size of
+   the scores wrong.
+
 4. **Different models make different mistakes.** The random forest is the only model that uses
    texture features. Its mistakes are the most different from the others, and it has the best
    specificity. Combining it with a pixel-based model would probably help more than adding
    another pixel-based model.
 
-The full explanation, with charts, is in [Findings and limitations](docs/05-findings-and-limitations.md).
+The full explanation, with charts, is in [Findings and
+limitations](docs/05-findings-and-limitations.md).
 
 ## Limitations
 
 - **One hospital, one age group.** All the images come from one hospital in Guangzhou, China,
   and show children aged one to five. These results say nothing about adults, other X-ray
   machines or other hospitals.
-- **The "lung crop" is mostly a centre crop.** The lung finder could not find the lungs in
-  70.2% of images. For those, it just cut out the centre of the image. So I do not claim it
-  isolates the lungs.
+- **The "lung crop" is mostly a centre crop.** The lung finder could not find the lungs in 70.2%
+  of images. For those, it just cut out the centre of the image. So I do not claim it isolates
+  the lungs.
 - **Patients across the training and test sets cannot be fully checked.** Inside the training
   data, each patient is kept in one group. But the dataset gives no way to match patients
   between the training data and the test set, so I cannot prove that no child is in both. See
@@ -163,8 +177,8 @@ results/outputs/
 docs/                 the documentation above, and its images
 ```
 
-The X-ray images are not stored here. They come from the public Kaggle dataset linked above.
-The trained model files are attached to the repository's releases.
+The X-ray images are not stored here. They come from the public Kaggle dataset linked above. The
+trained model files are attached to the repository's releases.
 
 ## Built with
 
@@ -181,5 +195,5 @@ https://doi.org/10.1016/j.cell.2018.02.010. Kaggle copy by Paul Mooney, licensed
 
 ## License
 
-The code is released under the [MIT License](LICENSE). The X-ray images belong to their
-original authors and are covered by CC BY 4.0.
+The code is released under the [MIT License](LICENSE). The X-ray images belong to their original
+authors and are covered by CC BY 4.0.

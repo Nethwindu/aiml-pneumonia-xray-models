@@ -17,7 +17,8 @@ data, not from one model's habits.
 | Random forest | Classical | texture features | 4 | `texture_full_raw` |
 
 That makes **27 trained versions**. The score of every version is saved, not only the best ones.
-They are in the `*_tuning.json` files under [`results/outputs/models/`](../results/outputs/models).
+They are in the `*_tuning.json` files under
+[`results/outputs/models/`](../results/outputs/models).
 
 ## The steps every model follows
 
@@ -26,20 +27,27 @@ six models fair.
 
 1. **Load the fixed copy of the data.** Same images, same five patient-grouped folds, same test
    set, same random seed (42).
+
 2. **Try four or five versions** and keep the one with the highest F1. A version changes the
    input (full film or lung crop, CLAHE on or off, image size, type of features) or the training
-   settings. The deep learning models compare versions on fold 0 only, because GPU time is
-   limited. The classical models are fast, so they compare versions on all five folds with a
-   grid search (trying every combination of settings from a list).
+   settings.
+
+   The deep learning models compare versions on fold 0 only, because GPU time is limited. The
+   classical models are fast, so they compare versions on all five folds with a grid search
+   (trying every combination of settings from a list).
+
 3. **Cross-validate the chosen version on all five folds.** This gives an average and a spread
    for every score. It also gives an out-of-fold score for every training image: a score from a
    model that did not see that image during training.
+
 4. **Choose the decision threshold from those out-of-fold scores.** I used Youden's J. It picks
    the cut-off where recall minus the false alarm rate is highest. The test set is not used for
    this choice at all.
+
 5. **Score the test set** at the default 0.50 and at the chosen threshold. Then save everything:
    result files, raw scores, the confusion matrix, the ROC curve, the threshold chart and the
    model file.
+
 6. **Look inside the model** with occlusion maps, a weight map or feature importance.
 
 ![Threshold sweep on out-of-fold scores](images/densenet121_threshold.png)
@@ -65,8 +73,8 @@ They share the same training setup:
 ### DenseNet121 and EfficientNetB0 (transfer learning)
 
 Transfer learning means starting from a model that has already learned from other images. Both
-models start from networks trained on ImageNet, a big collection of everyday photos. An X-ray has
-only one grey channel, so I copied it three times to match the colour input these networks
+models start from networks trained on ImageNet, a big collection of everyday photos. An X-ray
+has only one grey channel, so I copied it three times to match the colour input these networks
 expect.
 
 - **Stage 1, 5 epochs.** (An epoch is one pass through all the training images.) The pretrained
@@ -95,10 +103,13 @@ Each network chose the same version on its own: the full film with CLAHE.
 A CNN (convolutional neural network) is a network that learns patterns in small parts of an
 image. This one is small and starts with no previous training. Each block has two 3 × 3
 convolution layers with batch normalisation, and then max pooling, which makes the image
-smaller. After the blocks come global average pooling, a 128-unit dense layer, dropout 0.4 and a
-sigmoid output. It reads the single grey channel, adjusted using the brightness statistics of
-the training data. It trains for up to 30 epochs and stops early if validation AUC does not
-improve for 6 epochs.
+smaller.
+
+After the blocks come global average pooling, a 128-unit dense layer, dropout 0.4 and a sigmoid
+output.
+
+It reads the single grey channel, adjusted using the brightness statistics of the training data.
+It trains for up to 30 epochs and stops early if validation AUC does not improve for 6 epochs.
 
 | Version | Change | Fold-0 F1 |
 |---|---|--:|
@@ -112,17 +123,20 @@ improve for 6 epochs.
 
 The three classical models use scikit-learn pipelines. Each pipeline first scales the features
 to a similar range. The SVM and logistic regression pipelines also use PCA, which reduces many
-features to fewer, more useful ones. Every version is tuned with a grid search over the five
-patient-grouped folds, scored on F1, with balanced class weights. After tuning, the chosen
-pipeline is trained again on all the training data before it scores the test set.
+features to fewer, more useful ones.
+
+Every version is tuned with a grid search over the five patient-grouped folds, scored on F1,
+with balanced class weights. After tuning, the chosen pipeline is trained again on all the
+training data before it scores the test set.
 
 ### SVM (RBF kernel) on HOG features
 
 An SVM (support vector machine) finds the best boundary between the two classes. The RBF kernel
-lets that boundary be curved. The grid search tried: PCA variance kept (80%, 90%, 95%), C (1, 10)
-and gamma ("scale", 0.01). The best one kept 90% of the variance, with C = 10 and gamma "scale".
-The final model uses 1,100 support vectors (the training images closest to the boundary) out of
-5,131 training images.
+lets that boundary be curved.
+
+The grid search tried: PCA variance kept (80%, 90%, 95%), C (1, 10) and gamma ("scale", 0.01).
+The best one kept 90% of the variance, with C = 10 and gamma "scale". The final model uses 1,100
+support vectors (the training images closest to the boundary) out of 5,131 training images.
 
 | Version | Features | Cross-validated F1 |
 |---|---|--:|
@@ -134,10 +148,11 @@ The final model uses 1,100 support vectors (the training images closest to the b
 ### Logistic regression on pixel values
 
 Logistic regression gives each input a weight, adds them up, and turns the total into a
-probability. The grid search tried: PCA variance kept (80%, 90%, 95%) and C (0.01, 0.1, 1, 10).
-The best one kept 95% of the variance with strong regularisation (C = 0.01). Strong
-regularisation keeps the weights small, which helps stop the model from memorising the training
-data.
+probability.
+
+The grid search tried: PCA variance kept (80%, 90%, 95%) and C (0.01, 0.1, 1, 10). The best one
+kept 95% of the variance with strong regularisation (C = 0.01). Strong regularisation keeps the
+weights small, which helps stop the model from memorising the training data.
 
 | Version | Features | Cross-validated F1 |
 |---|---|--:|
@@ -146,8 +161,9 @@ data.
 | `pixels_full_clahe` | pixels, full film, CLAHE | **0.9676** |
 | `texture_lung_clahe` | texture, lung crop, CLAHE | 0.9133 |
 
-Logistic regression is a straight-line (linear) model. So its weights can be mapped back onto the
-image. The map shows which pixels push the decision towards pneumonia and which push it away.
+Logistic regression is a straight-line (linear) model. So its weights can be mapped back onto
+the image. The map shows which pixels push the decision towards pneumonia and which push it
+away.
 
 ![Logistic regression weight map](images/logistic_regression_weight_map.png)
 
@@ -166,9 +182,10 @@ per leaf and square-root features.
 | `texture_full_clahe` | texture, full film, CLAHE | 0.9512 |
 
 The features it used most were all texture measures. First came grey-level co-occurrence
-homogeneity and dissimilarity at several distances, then local binary pattern values. In simple
-words, it judges how smooth or busy the lung texture is. This is a very different signal from
-the models that use pixels, and the difference shows up later in the results.
+homogeneity and dissimilarity at several distances, then local binary pattern values.
+
+In simple words, it judges how smooth or busy the lung texture is. This is a very different
+signal from the models that use pixels, and the difference shows up later in the results.
 
 ## Looking inside the deep learning models
 
@@ -182,6 +199,8 @@ on that area.
 normal test images.*
 
 I use these maps only as a rough visual check, not as medical reasoning. The maps are coarse and
-hard to read clearly. Some of the weight is on the chest, and some is near the edges of the image
-and the side markers. This fits the shortcut risk explained in
-[the findings](05-findings-and-limitations.md).
+hard to read clearly.
+
+Some of the weight is on the chest, and some is near the edges of the image and the side
+markers. This fits the shortcut risk explained in [the
+findings](05-findings-and-limitations.md).

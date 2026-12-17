@@ -3,11 +3,12 @@
 [Back to README](../README.md) · Previous: [1. Problem and data](01-problem-and-data.md) ·
 Next: [3. Models](03-models.md)
 
-A data pipeline is the set of steps that turns raw images into clean data a model can use. All of
-these steps live in one Python package, `xray/`, instead of being spread across notebooks. This
-keeps the notebooks short: they only train models. Every model loads the same fixed copy of the
-data with one line, `data.load("v2")`. So all six models see the same images, folds and labels,
-wherever and whenever they are trained.
+A data pipeline is the set of steps that turns raw images into clean data a model can use. All
+of these steps live in one Python package, `xray/`, instead of being spread across notebooks.
+This keeps the notebooks short: they only train models.
+
+Every model loads the same fixed copy of the data with one line, `data.load("v2")`. So all six
+models see the same images, folds and labels, wherever and whenever they are trained.
 
 ```
 raw images ──► discover ──► integrity ──► quality filter ──► deduplicate
@@ -48,12 +49,14 @@ Deduplication means removing copies. Copies are found in two steps:
 
 1. **Exact copies.** I made a SHA-256 hash of every file. A hash is like a fingerprint of the
    file's contents. If two files have the same hash, they are the same file.
+
 2. **Near copies.** A perceptual hash is a short summary of what an image looks like. Two
    versions of the same X-ray, saved in different ways, get hashes that differ by only a few
-   bits. Pairs that differ by 4 bits or less became candidates. Then each candidate was
-   **confirmed by comparing the real pixels** of small versions of both images. Without this
-   second check, X-rays of two different children that just look alike could be wrongly treated
-   as the same.
+   bits. Pairs that differ by 4 bits or less became candidates.
+
+   Then each candidate was **confirmed by comparing the real pixels** of small versions of both
+   images. Without this second check, X-rays of two different children that just look alike
+   could be wrongly treated as the same.
 
 If a group of copies had different labels, I removed the whole group instead of guessing which
 label was right. If a group of copies was in both the training and test folders, **I kept the
@@ -68,8 +71,8 @@ Many children have several X-rays. The pipeline reads a patient ID from each fil
 (`person42_bacteria_17.jpeg` becomes `person42`) and a study ID for the normal images. Then
 `StratifiedGroupKFold` splits the training data into five folds:
 
-- **Grouped** means all images of one patient go into the same fold. So a model is never
-  checked on a child it was trained on.
+- **Grouped** means all images of one patient go into the same fold. So a model is never checked
+  on a child it was trained on.
 - **Stratified** means every fold has the same share of pneumonia. The worst fold is within
   0.0002 of the training data's 73.88%.
 
@@ -86,24 +89,30 @@ The training data has 2,832 patient groups, and no group is split across two fol
 
 **One thing I could not check.** Inside the training data, patients are kept apart. But 169
 patient numbers appear in both the training data and the test set. They cover 315 of the 386
-pneumonia test images. The evidence says these are different children who happen to have the
-same number. It looks like the original authors numbered patients separately in each folder. For
-example, `person1` in the test folder has seven viral pneumonia images numbered 6 to 13. But
-`person1` in the training folder has two bacterial images numbered 1 and 2. Still, the dataset
-has no list that links patients across folders, so I cannot prove there is no overlap. My only
-claim is that no patient group is split across folds inside the training data.
+pneumonia test images.
+
+The evidence says these are different children who happen to have the same number. It looks like
+the original authors numbered patients separately in each folder.
+
+For example, `person1` in the test folder has seven viral pneumonia images numbered 6 to 13. But
+`person1` in the training folder has two bacterial images numbered 1 and 2.
+
+Still, the dataset has no list that links patients across folders, so I cannot prove there is no
+overlap. My only claim is that no patient group is split across folds inside the training data.
 
 ## Preprocessing
 
 Preprocessing means preparing each image before a model sees it. Each image is first made square
 by adding black borders, and then resized to 224 × 224. Adding borders first means a tall X-ray
-keeps its shape instead of being squashed. Two versions of every image are saved: the full film
-(the whole X-ray) and a lung crop.
+keeps its shape instead of being squashed.
+
+Two versions of every image are saved: the full film (the whole X-ray) and a lung crop.
 
 **The lung crop.** The lung finder blurs the image, looks for the dark lung areas in the centre,
-cleans up the result, and takes the two biggest areas as the lungs. If it cannot find two usable
-areas, or the box it finds is too small or too narrow, it falls back to a simple crop of the
-middle 80% of the image.
+cleans up the result, and takes the two biggest areas as the lungs.
+
+If it cannot find two usable areas, or the box it finds is too small or too narrow, it falls
+back to a simple crop of the middle 80% of the image.
 
 | Detected lung boxes | Fallback centre crops |
 |---|---|
@@ -121,8 +130,10 @@ X-ray, it makes faint lung texture easier to see in both the bright and the dark
 ## Features for the classical models
 
 The deep learning models read the pixels directly. The classical models need a list of numbers
-that describe the image. These numbers are called features. I made three kinds. Each was made
-from the full film and from the lung crop, with and without CLAHE:
+that describe the image. These numbers are called features.
+
+I made three kinds. Each was made from the full film and from the lung crop, with and without
+CLAHE:
 
 | Family | What it measures | Size |
 |---|---|---|

@@ -125,6 +125,7 @@ The two pretrained networks agree the most (0.92). The random forest is the most
 
 The random forest has one of the lowest F1 scores and the lowest ROC-AUC. But it has the **best
 specificity** (0.710) and the fewest false alarms: 67 healthy children flagged, compared with 84
-for DenseNet121. The cost is 44 missed pneumonia cases, compared with only 3 for DenseNet121. For
-a screening tool, a missed case is the worse mistake, so this trade-off goes the wrong way. That
-is why I rank the models on recall and F1, not on specificity alone.
+for DenseNet121. The cost is 44 missed pneumonia cases, compared with only 3 for DenseNet121.
+
+For a screening tool, a missed case is the worse mistake, so this trade-off goes the wrong way.
+That is why I rank the models on recall and F1, not on specificity alone.
